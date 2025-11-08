@@ -40,13 +40,13 @@ namespace BugProject
 
             balance -= amount;
 
-            string transaction;
-            if (transactionCount <= transactionHistory.Length)
+            if (transactionCount < transactionHistory.Length)
             {
-                transaction = $"Nosto: -{amount} euroa";
+                string transaction = $"Nosto: -{amount:F2} €";
                 transactionHistory[transactionCount] = transaction;
                 transactionCount++;
             }
+
             return true;
         }
 
