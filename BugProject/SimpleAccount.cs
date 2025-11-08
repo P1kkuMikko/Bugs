@@ -35,11 +35,11 @@ namespace BugProject
             if (amount <= 0)
                 return false;
 
-            if (balance<amount)
+            if (balance < amount)
                 return false;
 
             balance -= amount;
-            
+
             string transaction;
             if (transactionCount <= transactionHistory.Length)
             {
@@ -64,9 +64,15 @@ namespace BugProject
         public void ShowTransactionHistory()
         {
             Console.WriteLine("Tapahtumahistoria:");
-            for (int i = 0; i <= transactionCount; i++)
+            if (transactionCount == 0)
             {
-                if (transactionHistory[i] != null)
+                Console.WriteLine("  Ei tapahtumia.");
+                return;
+            }
+
+            for (int i = 0; i < transactionCount; i++)
+            {
+                if (!string.IsNullOrEmpty(transactionHistory[i]))
                 {
                     Console.WriteLine($"  {i + 1}. {transactionHistory[i]}");
                 }
