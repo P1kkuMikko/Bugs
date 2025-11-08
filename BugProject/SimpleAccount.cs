@@ -17,6 +17,9 @@ namespace BugProject
 
         public void Deposit(double amount)
         {
+            if (amount <= 0)
+                return;
+
             balance += amount;
             string transaction;
             if (transactionCount < transactionHistory.Length)
