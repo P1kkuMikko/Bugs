@@ -29,7 +29,14 @@ namespace BugProject
 
         public bool Withdraw(double amount)
         {
+            if (amount <= 0)
+                return false;
+
+            if (balance<amount)
+                return false;
+
             balance -= amount;
+            
             string transaction;
             if (transactionCount <= transactionHistory.Length)
             {
