@@ -13,12 +13,19 @@ namespace BugProject
 
             while (running)
             {
-                ShowMenu();
-
-                string? choice = Console.ReadLine();
-
-                switch (choice)
+                try
                 {
+                    ShowMenu();
+                    string? choice = Console.ReadLine();
+
+                    if (choice == null)
+                    {
+                        Console.WriteLine("Virheellinen syöte. Yritä uudelleen.");
+                        continue;
+                    }
+
+                    switch (choice)
+                    {
                     case "1":
                         CreateAccount();
                         break;
@@ -49,11 +56,18 @@ namespace BugProject
                             Console.WriteLine("Virheellinen valinta. Valitse 1-6.");
                         }
                         break;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Tapahtui virhe: {ex.Message}");
+                    Console.WriteLine("Palataan päävalikkoon...");
                 }
 
                 Console.WriteLine();
             }
         }
+        
 
         private void ShowMenu()
         {
@@ -71,17 +85,13 @@ namespace BugProject
         {
             Console.Write("Syötä tilinomistajan nimi: ");
             string? name = Console.ReadLine();
-
-            Console.Write("Syötä tilinomistajan nimi: ");
-            string? name = Console.ReadLine();
+      
 
             if (string.IsNullOrWhiteSpace(name))
             {
                 Console.WriteLine("Tilin luonti epäonnistui! Nimi ei voi olla tyhjä.");
                 return;
             }
-
-
 
             Console.Write("Syötä alkusaldo: ");
             string? balanceInput = Console.ReadLine();
