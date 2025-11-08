@@ -58,7 +58,7 @@ namespace BugProject
         public void ShowBalance()
         {
             Console.WriteLine($"Tilinomistaja: {ownerName}");
-            Console.WriteLine($"Saldo: {balance}");
+            Console.WriteLine($"Saldo: {balance:F2} €");
         }
 
         public void ShowTransactionHistory()
