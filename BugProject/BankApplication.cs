@@ -72,6 +72,17 @@ namespace BugProject
             Console.Write("Syötä tilinomistajan nimi: ");
             string? name = Console.ReadLine();
 
+            Console.Write("Syötä tilinomistajan nimi: ");
+            string? name = Console.ReadLine();
+
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                Console.WriteLine("Tilin luonti epäonnistui! Nimi ei voi olla tyhjä.");
+                return;
+            }
+
+
+
             Console.Write("Syötä alkusaldo: ");
             string? balanceInput = Console.ReadLine();
 
