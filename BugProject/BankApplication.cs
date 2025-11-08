@@ -110,21 +110,28 @@ namespace BugProject
 
             if (double.TryParse(amountInput, out double amount))
             {
-                if (amount < 10 || currentAccount.GetBalance() > 1000 && amount < 0)
+                if (amount <= 0)
                 {
-                    Console.WriteLine("Virheellinen talletussumma! Minimitalletus on 10 euroa, ellei saldo ole yli 1000 euroa.");
+                    Console.WriteLine("Summa ei voi olla nolla tai negatiivinen.");
+                    return;
                 }
-                else
+
+                double balance = currentAccount.GetBalance();
+                if (balance <= 1000 && amount < 10)
                 {
-                    currentAccount.Deposit(amount);
-                    Console.WriteLine($"Talletettu {amount} euroa.");
+                    Console.WriteLine("Minimitalletus on 10 euroa, ellei saldo ole yli 1000 €.");
+                    return;
                 }
+
+                currentAccount.Deposit(amount);
+                Console.WriteLine($"Talletettu {amount:F2} €.");
             }
             else
             {
                 Console.WriteLine("Virheellinen summa!");
             }
         }
+
 
         private void WithdrawMoney()
         {
