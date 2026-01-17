@@ -87,7 +87,7 @@ namespace BugProject
             string? name = Console.ReadLine();
       
 
-            if (string.IsNullOrWhiteSpace(name))
+            if (string.IsNullOrEmpty(name))
             {
                 Console.WriteLine("Tilin luonti epäonnistui! Nimi ei voi olla tyhjä.");
                 return;

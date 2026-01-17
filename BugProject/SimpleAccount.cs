@@ -21,13 +21,15 @@ namespace BugProject
                 return;
 
             balance += amount;
-            string transaction;
-            if (transactionCount < transactionHistory.Length)
+            
+            if (transactionCount >= transactionHistory.Length)
             {
-                transaction = $"Talletus: +{amount} euroa";
-                transactionHistory[transactionCount] = transaction;
-                transactionCount++;
+                Array.Resize(ref transactionHistory, transactionHistory.Length + 10);
             }
+            
+            string transaction = $"Talletus: +{amount:F2} €";
+            transactionHistory[transactionCount] = transaction;
+            transactionCount++;
         }
 
         public bool Withdraw(double amount)
@@ -40,12 +42,14 @@ namespace BugProject
 
             balance -= amount;
 
-            if (transactionCount < transactionHistory.Length)
+            if (transactionCount >= transactionHistory.Length)
             {
-                string transaction = $"Nosto: -{amount:F2} €";
-                transactionHistory[transactionCount] = transaction;
-                transactionCount++;
+                Array.Resize(ref transactionHistory, transactionHistory.Length + 10);
             }
+            
+            string transaction = $"Nosto: -{amount:F2} €";
+            transactionHistory[transactionCount] = transaction;
+            transactionCount++;
 
             return true;
         }
